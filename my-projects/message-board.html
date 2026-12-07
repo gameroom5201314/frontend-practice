@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>我的第一個網頁</title>
+</head>
+
+<body>
+    <h1>找問題</h1>
+    <input id="a" placeholder="第一個數字">
+    <input id="b" placeholder="第二個數字">
+    <button onclick="add()">相加</button>
+    <p id="result"></p>
+
+    <script>
+        function add() {
+            let a = document.querySelector("#a").value.trim();
+            let b = document.querySelector("#b").value.trim();
+            let result = document.querySelector("#result");
+
+            console.log("a 是：", a, typeof a);
+            console.log("b 是：", b, typeof b);
+
+            result.textContent = a + b;
+        }
+    </script>
+</body>
+
+</html>

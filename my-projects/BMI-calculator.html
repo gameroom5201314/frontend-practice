@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>BMI 計算機</title>
+</head>
+
+<body>
+    <input id="height" placeholder="身高（公分）">
+    <input id="weight" placeholder="體重（公斤）">
+    <button onclick="calc()">計算</button>
+    <p id="result"></p>
+
+    <script>
+        function calc(){
+            let height=Number(document.querySelector("#height").value.trim()/100);
+            let weight=Number(document.querySelector("#weight").value.trim());
+            let result=document.querySelector("#result");
+            let BMI=weight/height/height;
+        if(height===0||weight===0){
+            result.textContent="請輸入兩個數字";
+            return;
+        }
+        else if(isNaN(height)||isNaN(weight)){
+            result.textContent="請輸入數字";
+            return;
+        }
+        else if(height<0||weight<0){
+            result.textContent="身高體重需大於0";
+            return;
+        }
+        let status=""
+        if(BMI<18.5){
+            status="偏瘦";
+        }
+        else if(BMI<24){
+            status="正常";
+        }
+        else if(BMI<27){
+            status="過重";
+        }
+        else{
+            status="肥胖";
+        }
+        result.textContent="BMI:"+BMI.toFixed(1)+"("+status+")";
+    }
+    </script>
+</body>
+
+</html>

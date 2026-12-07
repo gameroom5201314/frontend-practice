@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>我的第二個網頁</title>
+</head>
+
+<body>
+    <h1>簡單計算機</h1>
+    <input id="a" placeholder="第一個數字">
+    <select id="op">
+        <option value="+">加</option>
+        <option value="-">減</option>
+        <option value="*">乘</option>
+        <option value="/">加</option>
+    </select>
+    <input id="b" placeholder="第二個數字">
+    <button onclick="calculage()">計算</button>
+    <p id="result"></p>
+    <script>
+        function calculage(){
+            let result=document.querySelector("#result");
+            let a=document.querySelector("#a").value.trim();
+            let b=document.querySelector("#b").value.trim();
+            if(a===""||b===""){
+                result.textContent="請輸入兩個數字";
+                return;
+            }
+            let numA=Number(a);
+            let numB=Number(b);
+            if(isNaN(numA)||isNaN(numB)){
+                result.textContent="請輸入有效的數字";
+                return;
+            }
+            let op=document.querySelector("#op").value;
+            let answer;
+
+            if(op==="+"){
+                answer=numA+numB;
+            }
+            else if(op==="-"){
+                answer=numA-numB;
+            }
+            else if(op==="*"){
+                answer=numA*numB;
+            }
+            else if(op==="/"){
+                    if(numB===0){
+                    result.textContent="不能除以0";
+                    return;
+                }
+                answer=numA/numB;
+            }
+            result.textContent=answer;
+        }
+                
+                
+        
+        
+    </script>
+</body>
+
+</html>
